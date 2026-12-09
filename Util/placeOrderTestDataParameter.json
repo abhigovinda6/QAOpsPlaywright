@@ -1,0 +1,14 @@
+[{
+  "emailId": "sam.smith54@example.com",
+  "assignedPassword": "Password123!",
+  "expectedProduct": "iphone 13 pro",
+  "code": "Ind",
+  "country": "India"
+},
+{
+  "emailId": "abkjay@gmail.com",
+  "assignedPassword": "Welcome@123",
+  "expectedProduct": "ADIDAS ORIGINAL",
+  "code": "Cu",
+  "country": "Cuba"
+}]
