@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import POManager from "../pageobjects/POManager";
-import placeOrderTestData from "../util/placeOrderTestData.json" with { type: "json" };
+import placeOrderTestData from "../Util/placeOrderTestData.json" with { type: "json" };
 
 test("@web Browser context playwright example", async ({ page }) => {
   const testdata = JSON.parse(JSON.stringify(placeOrderTestData));

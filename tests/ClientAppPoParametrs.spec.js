@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import POManager from "../pageobjects/POManager";
-import placeOrderTestDataParameter from "../util/placeOrderTestDataParameter.json" with { type: "json" };
+import placeOrderTestDataParameter from "../Util/placeOrderTestDataParameter.json" with { type: "json" };
 import { testBase } from "../Util/test-base";
 
 const testdata = JSON.parse(JSON.stringify(placeOrderTestDataParameter));
