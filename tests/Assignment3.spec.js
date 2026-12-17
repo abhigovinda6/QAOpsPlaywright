@@ -7,7 +7,7 @@ test("@web Single ticket booking is eligible for refund", async ({ page }) => {
   await page.goto(`${BASE_URL}/login`);
   await login(page);
   await page.locator("#nav-events").click();
-  await page.locator("#event-card").first().locator("#book-now-btn").click();
+  await page.getByRole("link", { name: "Book Now", exact: true }).first().click();
   await expect(page.locator("#ticket-count")).toHaveText("1");
   await page.getByLabel("Full Name").fill("John Smith");
   await page.getByLabel("Email").fill("john.smith@gmail.com");
@@ -23,7 +23,7 @@ test("@web Single ticket booking is eligible for refund", async ({ page }) => {
   await expect(bookingRef.charAt(0)).toBe(eventTitle.charAt(0));
   await page.locator("#check-refund-btn").click();
   await expect(page.locator("#refund-spinner")).toBeVisible();
-  await expect(page.locator("#refund-spinner")).toBeHidden({ timout: 6000 });
+  await expect(page.locator("#refund-spinner")).toBeHidden({ timeout: 6000 });
   await expect(page.locator("#refund-result")).toBeVisible();
   await expect(page.locator("#refund-result")).toContainText("Eligible for refund");
   await expect(page.locator("#refund-result")).toContainText(
@@ -35,7 +35,7 @@ test("Group ticket booking is NOT eligible for refund", async ({ page }) => {
   await page.goto(`${BASE_URL}/login`);
   await login(page);
   await page.locator("#nav-events").click();
-  await page.locator("#event-card").first().locator("#book-now-btn").click();
+  await page.getByRole("link", { name: "Book Now", exact: true }).first().click();
   await expect(page.locator("#ticket-count")).toHaveText("1");
   await page.locator('button:has-text("+")').click();
   await page.locator('button:has-text("+")').click();
@@ -56,7 +56,7 @@ test("Group ticket booking is NOT eligible for refund", async ({ page }) => {
   await expect(groupBookingRef.charAt(0)).toBe(eventGroupTitle.charAt(0));
   await page.locator("#check-refund-btn").click();
   await expect(page.locator("#refund-spinner")).toBeVisible();
-  await expect(page.locator("#refund-spinner")).toBeHidden({ timout: 7000 });
+  await expect(page.locator("#refund-spinner")).toBeHidden({ timeout: 7000 });
   await expect(page.locator("#refund-result")).toBeVisible();
   await expect(page.locator("#refund-result")).toContainText("Not eligible for refund");
   await expect(page.locator("#refund-result")).toContainText(
