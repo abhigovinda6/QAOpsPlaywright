@@ -50,15 +50,18 @@ export const customTest2 = test.extend({
     await page.getByRole("textbox", { name: "Email" }).fill("abkjay@gmail.com");
     await page.getByRole("textbox", { name: "Password" }).fill("Welcome@123");
     await page.getByRole("button", { name: "Sign In" }).click();
-    await page.waitForLoadState("networkidle");
+    await expect(
+      page.getByRole("link", { name: "Browse Events →" }),
+    ).toBeVisible();
     await use(page);
+    await context.close();
   },
 
   createEvent: async ({ request }, use) => {
     const loginResponse = await request.post(`${API_URL}/auth/login`, {
       data: GMAIL_USER,
     });
-    expect(loginResponse.ok()).toBeTruthy();
+    expect(loginResponse.ok(), await loginResponse.text()).toBeTruthy();
     const tokenResponse = await loginResponse.json();
     const token = tokenResponse.token;
     const eventsResponse = await request.post(`${API_URL}/events`, {
@@ -66,17 +69,17 @@ export const customTest2 = test.extend({
         Authorization: `Bearer ${token}`,
       },
       data: {
-        title: "Tech Summit 2026",
+        title: `Tech Summit ${Date.now()}`,
         description: "A premier technology conference.",
         category: "Conference",
         venue: "ITC",
         city: "Bengaluru",
-        eventDate: "2026-11-22T14:17:00.000Z",
+        eventDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
         price: 12,
         totalSeats: 200,
       },
     });
-    expect(eventsResponse.ok()).toBeTruthy();
+    expect(eventsResponse.ok(), await eventsResponse.text()).toBeTruthy();
     const eventResponseJson = await eventsResponse.json();
     const eventTitle = eventResponseJson.data.title;
     await use(eventTitle);
